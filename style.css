@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+  padding: 32px 16px;
+  font-family: system-ui, sans-serif;
+  background: #f5f5f5;
+  color: #111111;
+}
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+/* ใช้สีหัวข้อเดียวกับที่เลือกใน Lab 1 ได้ */
+h1 {
+  color: #1f4e8c;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  padding: 6px 10px;
+  font: inherit;
+}
+
+button {
+  padding: 6px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+#equipment-list {
+  padding: 0;
+  list-style: none;
+}
+
+#equipment-list li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+/* ชื่ออุปกรณ์อยู่ใน <span> ให้กินพื้นที่ที่เหลือ ปุ่มจึงชิดขวา */
+#equipment-list li span {
+  flex: 1;
+}
+
+#message[data-kind='error'] {
+  color: #b91c1c;
+}
+
+#message[data-kind='info'] {
+  color: #15803d;
+}

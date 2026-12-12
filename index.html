@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>ระบบยืม-คืนอุปกรณ์ v1</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>ระบบยืม-คืนอุปกรณ์</h1>
+
+      <!-- CP0: ใส่ชื่อเดียวกับใน Lab 1 (ไม่ต้องใส่รหัสนักศึกษา) -->
+      <p id="developer">ผู้พัฒนา: ...</p>
+
+      <!-- CP6: ฟอร์มเพิ่มอุปกรณ์ -->
+      <form id="add-form">
+        <input id="new-name" name="name" placeholder="ชื่ออุปกรณ์" autocomplete="off" />
+        <button type="submit">เพิ่ม</button>
+      </form>
+
+      <!-- ข้อความ error หรือผลการทำงาน main.ts เป็นคนเติม -->
+      <p id="message" role="alert" hidden></p>
+
+      <p id="summary">กำลังโหลดข้อมูล</p>
+
+      <!-- CP5: render() วาดรายการอุปกรณ์ลงกล่องนี้ (กล่องเดียวกับ Lab 1) -->
+      <ul id="equipment-list"></ul>
+    </main>
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+# GitHub ตรวจงานให้ทุกครั้งที่ push แล้วขึ้นเครื่องหมายถูกหรือกากบาทข้าง commit
+# แต่ละขั้นแยกกัน เปิดดูว่าขั้นไหนแดง จะรู้ว่าติดที่ checkpoint ไหน
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: ตรวจ type (CP1, CP4)
+        run: npm run typecheck
+      - name: เทสกฎของระบบ (CP2–CP4)
+        run: npx vitest run test/borrowRules.test.ts
+      - name: เทสหน้าจอ (CP5–CP6)
+        run: npx vitest run test/ui.test.ts
